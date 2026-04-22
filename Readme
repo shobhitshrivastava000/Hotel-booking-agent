@@ -4,7 +4,7 @@
 
 3. .\venv\Scripts\activate
 
-4. python main.py
+4. python run.py
 
 5. cd frontend
 
