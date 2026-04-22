@@ -23,7 +23,7 @@ SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-for-jwt-change-this")
 ALGORITHM = "HS256"
 
 # Stripe Configuration
-stripe.api_key = os.getenv("STRIPE_SECRET_KEY", "") # Test key
+stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
 
 app = FastAPI()
 
