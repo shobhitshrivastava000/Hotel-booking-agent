@@ -1,0 +1,11 @@
+1. Open two terminal (one for backend and one for frontend)
+
+2. cd backend
+
+3. .\venv\Scripts\activate
+
+4. python main.py
+
+5. cd frontend
+
+6. npm run dev 

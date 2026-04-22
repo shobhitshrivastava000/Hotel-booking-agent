@@ -1,0 +1,167 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-header {
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 15, 25, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: #aaa;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logout-btn {
+  margin-left: 2rem;
+  color: #ff4d4d !important;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.logout-btn:hover {
+  opacity: 1;
+  background: rgba(255, 77, 77, 0.1) !important;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 2rem 2rem 2rem;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 2rem;
+  height: 100%;
+}
+
+.chat-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.results-section {
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.recommendations-container {
+  margin-bottom: 2rem;
+}
+
+.recommendations-container h3 {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.rec-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.rec-card:hover {
+  transform: translateY(-5px);
+}
+
+.rec-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  background: var(--primary);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.rec-card h4 {
+  margin-bottom: 0.25rem;
+}
+
+.rec-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.hotels-header {
+  margin-bottom: 1.5rem;
+}
+
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 500px 1fr;
+  }
+  
+  .app-main {
+    overflow-y: auto;
+  }
+  
+  .results-section {
+    overflow-y: visible;
+  }
+}
