@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import ChatWindow from './components/ChatWindow';
-import HotelCard from './components/HotelCard';
-import BookingsPage from './components/BookingsPage';
-import AuthPage from './components/AuthPage';
+import ChatWindow from './components/ChatWindow/ChatWindow';
+import HotelCard from './components/HotelCard/HotelCard';
+import BookingsPage from './components/Bookings/BookingsPage';
+import AuthPage from './components/Auth/AuthPage';
+import { chatAPI } from './services/api';
 import './App.css';
 
 function App() {
@@ -27,16 +28,7 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:8000/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          message: text,
-          user_id: user.user_id,
-          history: newMessages 
-        })
-      });
-      const data = await response.json();
+      const data = await chatAPI.sendMessage(text, user.user_id, newMessages);
 
       setMessages([...newMessages, { role: 'assistant', text: data.reply }]);
       setHotels(data.results || []);
